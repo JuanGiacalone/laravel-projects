@@ -18,7 +18,11 @@ php artisan migrate:refresh
 
 php artisan make:resource room
 
+php artisan make:controller BookController --resource --model=Book
 
+php artisan route:list
+
+php artisan route:list –path=api/account
 
 
 Laravel Structure: An Overview:

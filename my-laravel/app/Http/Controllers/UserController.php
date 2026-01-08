@@ -10,7 +10,7 @@ class UserController extends Controller
 {
     function getUser($id)
     {
-        $user = User::where("id", $id)->first();
+        $user = User::where("id", $id)->sole();
         return view('user', ['user' => $user]);
     }
 }

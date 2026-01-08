@@ -7,6 +7,7 @@ use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvi
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
 
 class RouteServiceProvider extends ServiceProvider
 {
@@ -46,6 +47,23 @@ class RouteServiceProvider extends ServiceProvider
             Route::middleware('web')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/web.php'));
+        });
+
+        // as helps with the naming and matching of routes 'prefix' will be applied to all routes in the group
+
+        $this->group(['prefix' => 'api/v1', 'as' => 'api.'], function () {
+
+            $this->group(['middleware' => ['auth']], function () {
+
+                $this->get('/user', function () {
+                    return response()->json(auth()->user());
+                });
+            });
+        });
+
+        $this->group(['prefix' => '/', 'as' => 'web.'], function () {
+
+            $this->get('/user/{id}', [UserController::class, 'getUser'])->name('user');
         });
     }
 
